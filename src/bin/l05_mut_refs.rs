@@ -28,11 +28,13 @@
 //   which experiment demonstrates each half.
 
 fn add_exclaim(s: &String) {
-    s.push_str("!");
+    let mut s_copy = s.clone();
+    s_copy.push_str("!");
+    println!("The updated string is {s_copy}")
 }
 
 fn main() {
-    let name = String::from("Ferris");
+    let mut name = String::from("Ferris");
     add_exclaim(&name);
     println!("{name}");
 
@@ -40,9 +42,8 @@ fn main() {
 
     // X1
     // let r1 = &mut name;
-    // let r2 = &mut name;
     // r1.push_str("a");
-    // r2.push_str("b");
+    // println!("The updated value is {r1}")
 
     // X2
     // let r1 = &name;
@@ -58,7 +59,7 @@ fn main() {
     // println!("{name}");
 
     // X4
-    // let r = &mut name;
-    // println!("{name}");
-    // r.push_str("x");
+    let r = &mut name;
+    r.push_str("x");
+    println!("{name}");
 }

@@ -30,36 +30,36 @@
 
 fn main() {
     // ── PART 1: let vs let mut ──────────────────────────────────
-    let a = String::from("a"); //  a has: ___
-    let mut b = String::from("b"); //  b has: ___
+    let a = String::from("a"); //  a has: R, O
+    let mut b = String::from("b"); //  b has: R, W, O
 
-    // PROBE 1a: a.push_str("x");     needs W on a  → predict: ____
+    // PROBE 1a: a.push_str("x");     needs W on a  → predict: fails because no W permission
     b.push_str("x"); //                needs W on b  → fine
 
     // ── PART 2: borrowing a Vec ─────────────────────────────────
     let mut v = vec![1, 2, 3];
-    //  POINT 1:   v has ___
+    //  POINT 1:   v has R, W, O
 
     let first = &v[0];
-    //  POINT 2:   v has ___    first has ___    *first has ___
+    //  POINT 2:   v has R    first has R, O    *first has R
 
-    // PROBE 2a: v.push(4);              needs W on v      → predict: ____
-    // PROBE 2b: let stolen = v;         needs O on v      → predict: ____
-    // PROBE 2c: println!("{}", v[1]);   needs only R on v → predict: ____
+    // PROBE 2a: v.push(4);              needs W on v      → predict: fails because v is being borrowed from
+    // PROBE 2b: let stolen = v;         needs O on v      → predict: fails because v (vector) moves on reassignment, and v is currently borrowed
+    // PROBE 2c: println!("{}", v[1]);   needs only R on v → predict: fine because v still has R permission
 
     println!("first = {first}"); //       <- last use of `first`
 
-    //  POINT 3:   v has ___     (is `first` still alive here?)
+    //  POINT 3:   v has R, W, O because "first" has been used
 
     v.push(4); //                         fine again!
 
     let m = &mut v;
-    //  POINT 4:   v has ___    m has ___    *m has ___
+    //  POINT 4:   v has none    m has R, O    *m has ?
 
-    // PROBE 4a: println!("{}", v.len());   needs R on v  → predict: ____
+    // PROBE 4a: println!("{}", v.len());   needs R on v  → predict: fails because v has no permissions
     m.push(5); //                          <- last use of `m`
 
-    //  POINT 5:   v has ___
+    //  POINT 5:   v has R, W, O
 
     println!("v has {} items", v.len());
 
@@ -67,7 +67,7 @@ fn main() {
     let mut x = 10;
     let r = &mut x;
     *r += 1; //       *r has W, so writing through it is allowed
-    // PROBE 3a: r += 1;    (what is `r`, really? a number or a pointer?)  predict: ____
+             // PROBE 3a: r += 1;    (what is `r`, really? a number or a pointer?)  predict: ____
     println!("x = {x}");
 
     // Unused-variable warnings are expected. Ignore them.

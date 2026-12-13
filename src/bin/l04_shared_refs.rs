@@ -30,6 +30,14 @@ fn print_len(s: &String) {
     // s.push_str("!");
 }
 
+fn is_long(s: &String) -> bool {
+    if s.len() > 10 {
+        return true;
+    }
+
+    return false;
+}
+
 fn main() {
     let text = String::from("borrow me");
 
@@ -49,4 +57,8 @@ fn main() {
     // println!("{r}");
 
     // 🛠 D — your is_long function goes above main; call it here:
+    let rd = is_long(&text);
+    println!("is it long? {rd}");
+    println!("is it long? {rd}");
+    println!("the text is {text}")
 }
