@@ -12,7 +12,7 @@
 //   Run:  cargo run --bin l10_move_out
 //
 // PART 1
-//   1. RUN. Error code: ______
+//   1. RUN. Error code: E0507
 //      Read the note: "move occurs because `*first_ref` has type `String`,
 //      which does not implement the `Copy` trait".
 //   2. Fix it three ways:
@@ -23,7 +23,7 @@
 //      Which one would you use if you still need the Vec intact? ______
 //
 // PART 2 — THE DIRECT VERSION (uncomment after Part 1)
-//   `let s = v[0];` fails too. Predict the code: ______
+//   `let s = v[0];` fails too. Predict the code: E0507
 //   Then change `names` to a Vec<i32> of numbers and watch the very same
 //   `let n = v[0];` start working. Why? (Hint: lesson 3.)
 //
@@ -34,10 +34,10 @@ fn main() {
     let v = vec![String::from("Ada"), String::from("Grace")];
 
     let first_ref: &String = &v[0];
-    let owned: String = *first_ref;
+    let owned: String = first_ref.clone();
     println!("owned = {owned}");
 
     // ── PART 2 ──
-    // let s = v[0];
-    // println!("{s}");
+    let s = &v[0];
+    println!("{s}");
 }

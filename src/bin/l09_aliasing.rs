@@ -14,7 +14,7 @@
 //   Run:  cargo run --bin l09_aliasing
 //
 // PART 1
-//   1. RUN. Error code: ______   Point at the three lines it highlights:
+//   1. RUN. Error code: E0502   Point at the three lines it highlights:
 //      (borrow starts / mutation attempted / borrow used later).
 //   2. Fix it THREE ways:
 //        (a) reorder: finish using `first` BEFORE the push
@@ -24,7 +24,7 @@
 //
 // PART 2 — THE LOOP VERSION (uncomment after Part 1)
 //   `for item in &list` borrows the whole list for the entire loop.
-//   Pushing inside it is the same disease. Predict the error code: ______
+//   Pushing inside it is the same disease. Predict the error code: E0502
 //   Fix it by looping over INDICES instead:
 //        for i in 0..list.len() { let copy = list[i].clone(); list.push(copy); }
 //   (`0..list.len()` is computed once at the start, so no infinite loop.)
@@ -36,13 +36,15 @@
 fn main() {
     let mut names = vec![String::from("Ada"), String::from("Grace")];
 
-    let first = &names[0];
+    let first = names[0].clone();
     names.push(String::from("Linus"));
     println!("first = {first}");
 
     // ── PART 2 ──
-    // let mut list = vec![String::from("a"), String::from("b")];
-    // for item in &list {
-    //     list.push(item.clone());
-    // }
+    let mut list = vec![String::from("a"), String::from("b")];
+    for i in 0..list.len() {
+        let copy = list[i].clone();
+        list.push(copy);
+    }
+    println!("doubled: {}", list.join(","));
 }

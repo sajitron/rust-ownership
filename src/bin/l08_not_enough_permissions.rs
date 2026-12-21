@@ -15,7 +15,7 @@
 //   "Ferris Jr. Esq." — WITHOUT surprising the caller.
 //
 // YOUR TURN
-//   1. RUN. Error code: ______   Which permission is missing? ______
+//   1. RUN. Error code: E0596   Which permission is missing? W
 //   2. FIX A — "ask for write access": take `&mut Vec<String>`.
 //      (You'll also need `let mut name` and `&mut name` in main.)
 //      Side effect to notice: after the call, `name` in main has an
@@ -36,8 +36,8 @@
 //   nobody?) and why D wins for this function.
 
 fn stringify_name_with_title(name: &Vec<String>) -> String {
-    name.push(String::from("Esq."));
-    let full = name.join(" ");
+    let mut full = name.join(" ");
+    full.push_str("Esq.");
     full
 }
 

@@ -33,9 +33,9 @@
 // ✅ DONE WHEN: you can say "a returned reference needs a source that
 //   outlives the function call" in your own words.
 
-fn make_greeting() -> &String {
+fn make_greeting() -> String {
     let s = String::from("hello");
-    &s
+    s
 }
 
 fn main() {
@@ -43,19 +43,28 @@ fn main() {
     println!("{g}");
 
     // ── PART 2 ──
-    // let r;
-    // {
-    //     let x = String::from("inner");
-    //     r = &x;
-    // }
-    // println!("{r}");
+    let r;
+    {
+        let x = String::from("inner");
+        r = &x;
+        println!("{r}");
+    }
+
+    let a = String::from("short");
+    let b = String::from("longer");
+
+    println!("{} / {}", pick_first(&a), longer(&a, &b));
 }
 
 // ── PART 3 ──
-// fn pick_first(a: &String) -> &String {
-//     a
-// }
-//
-// fn longer(a: &String, b: &String) -> &String {
-//     if a.len() > b.len() { a } else { b }
-// }
+fn pick_first(a: &String) -> &String {
+    a
+}
+
+fn longer(a: &String, b: &String) -> String {
+    if a.len() > b.len() {
+        a.clone()
+    } else {
+        b.clone()
+    }
+}

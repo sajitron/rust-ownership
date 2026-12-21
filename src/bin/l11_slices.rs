@@ -37,16 +37,24 @@
 // ✅ DONE WHEN: you can explain how a slice turned a runtime bug into a
 //   compile-time error, and why &str beats &String as a parameter type.
 
-fn first_word(s: &String) -> usize {
+fn first_word(s: &str) -> &str {
     let bytes = s.as_bytes();
 
     for (i, &item) in bytes.iter().enumerate() {
         if item == b' ' {
-            return i;
+            return &s[0..i];
         }
     }
 
-    s.len()
+    &s[..]
+}
+
+fn sums(nums: &[i32]) -> i32 {
+    let mut total = 0;
+    for n in nums {
+        total += n;
+    }
+    total
 }
 
 fn main() {
@@ -54,7 +62,15 @@ fn main() {
 
     let word = first_word(&s);
 
+    println!("first word {word}");
     s.clear();
+    println!("s is now '{s}");
+    println!("literal: {}", first_word("hello world"));
 
-    println!("first word ends at index {word}, but s is now '{s}'");
+    let arr = [1, 2, 3, 4, 5];
+    println!(
+        "sum all = {}, sum middle = {}",
+        sums(&arr),
+        sums(&arr[1..3])
+    );
 }
