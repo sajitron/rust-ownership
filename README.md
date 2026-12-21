@@ -35,14 +35,14 @@ Mark progress as you go:
 - [x] L1 `l01_moves`
 - [x] L2 `l02_functions`
 - [x] L3 `l03_copy_or_move`
-- [ ] L4 `l04_shared_refs`
-- [ ] L5 `l05_mut_refs`
-- [ ] L6 `l06_permissions`
-- [ ] L7 `l07_dangling`
-- [ ] L8 `l08_not_enough_permissions`
-- [ ] L9 `l09_aliasing`
-- [ ] L10 `l10_move_out`
-- [ ] L11 `l11_slices`
+- [x] L4 `l04_shared_refs`
+- [x] L5 `l05_mut_refs`
+- [x] L6 `l06_permissions`
+- [x] L7 `l07_dangling`
+- [x] L8 `l08_not_enough_permissions`
+- [x] L9 `l09_aliasing`
+- [x] L10 `l10_move_out`
+- [x] L11 `l11_slices`
 - [ ] 🏁 Capstone: M1 · M2 · M3 · M4 · M5 · M6 · M7 · M8★
 
 ## Capstone
