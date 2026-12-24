@@ -36,14 +36,20 @@
 // Ownership question: after the call, who owns the String? The caller
 // or the Vec?
 fn add_note(notes: &mut Vec<String>, note: String) {
-    todo!("M1: push the note into the vec")
+    // todo!("M1: push the note into the vec")
+    notes.push(note);
 }
 
 // ── M2 ─────────────────────────────────────────────────────────
 // Total number of bytes (.len()) across all notes. Read-only!
 // Hint: `for n in notes { ... }` — n is a &String here.
 fn total_chars(notes: &Vec<String>) -> usize {
-    todo!("M2: add up note lengths")
+    // todo!("M2: add up note lengths")
+    let mut total: usize = 0;
+    for note in notes {
+        total += note.chars().count();
+    }
+    total
 }
 
 // ── M3 ─────────────────────────────────────────────────────────
@@ -52,7 +58,21 @@ fn total_chars(notes: &Vec<String>) -> usize {
 // something that already lives in `notes`.
 // Hint: track the best INDEX, then return &notes[best].
 fn longest_note(notes: &Vec<String>) -> &String {
-    todo!("M3: find the longest note and return a reference to it")
+    // todo!("M3: find the longest note and return a reference to it")
+    let mut best: usize = 0;
+
+    if notes.is_empty() {
+        panic!("Notes should not be emtpy")
+    } else {
+        for (idx, note) in notes.iter().enumerate() {
+            let current_len = note.chars().count();
+            if current_len > notes[best].chars().count() {
+                best = idx
+            }
+        }
+    }
+
+    &notes[best]
 }
 
 // ── M4 ─────────────────────────────────────────────────────────
@@ -60,7 +80,10 @@ fn longest_note(notes: &Vec<String>) -> &String {
 // Hint: for i in 0..notes.len() { notes[i] = notes[i].to_uppercase(); }
 // Ask yourself: why does this need &mut and not just &?
 fn shout_all(notes: &mut Vec<String>) {
-    todo!("M4: uppercase every note in place")
+    // todo!("M4: uppercase every note in place")
+    for idx in 0..notes.len() {
+        notes[idx] = notes[idx].to_uppercase();
+    }
 }
 
 // ── M5 ─────────────────────────────────────────────────────────
@@ -68,7 +91,9 @@ fn shout_all(notes: &mut Vec<String>) {
 // OUT of the notebook). The Vec closes the gap.
 // Hint: Vec has a method that does exactly this.
 fn remove_note(notes: &mut Vec<String>, index: usize) -> String {
-    todo!("M5: take the note out of the vec and return it")
+    // todo!("M5: take the note out of the vec and return it")
+    let removed = notes.remove(index);
+    removed
 }
 
 // ── M6 ─────────────────────────────────────────────────────────
@@ -76,7 +101,8 @@ fn remove_note(notes: &mut Vec<String>, index: usize) -> String {
 // Two &mut parameters is fine — they point at DIFFERENT vectors.
 // (Experiment 3 in main shows what happens if they don't.)
 fn archive_note(notes: &mut Vec<String>, archive: &mut Vec<String>, index: usize) {
-    todo!("M6: move one note from notes to archive")
+    // todo!("M6: move one note from notes to archive")
+    archive.push(notes.remove(index));
 }
 
 // ── M7 ─────────────────────────────────────────────────────────
@@ -84,7 +110,16 @@ fn archive_note(notes: &mut Vec<String>, archive: &mut Vec<String>, index: usize
 // first space, or the whole text if there's no space. No allocation!
 // Hint: lesson 11 — as_bytes(), enumerate(), b' ', &text[0..i].
 fn first_word(text: &str) -> &str {
-    todo!("M7: slice out the first word")
+    // todo!("M7: slice out the first word")
+    let bytes = text.as_bytes();
+
+    for (idx, &item) in bytes.iter().enumerate() {
+        if item == b' ' {
+            return &text[0..idx];
+        }
+    }
+
+    &text[..]
 }
 
 // ── M8 ★ STRETCH ───────────────────────────────────────────────
@@ -93,7 +128,14 @@ fn first_word(text: &str) -> &str {
 // The returned Vec<&str> is only valid while `notes` is untouched.
 // Experiment 4 in main shows the compiler enforcing that.
 fn headlines(notes: &Vec<String>) -> Vec<&str> {
-    todo!("M8: collect first_word of each note")
+    // todo!("M8: collect first_word of each note")
+    let mut first_words: Vec<&str> = Vec::new();
+
+    for idx in 0..notes.len() {
+        first_words.push(first_word(&notes[idx]));
+    }
+
+    first_words
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -137,7 +179,11 @@ fn main() {
     println!("first word: {}", first_word("hello brave new world"));
     add_note(&mut notes, String::from("write more rust"));
     let heads = headlines(&notes);
-    println!("headlines: {} headline(s), first = {}", heads.len(), heads[0]);
+    println!(
+        "headlines: {} headline(s), first = {}",
+        heads.len(),
+        heads[0]
+    );
 
     // ───────────────────────────────────────────────────────────
     // 🔬 EXPERIMENTS — predict the error code, uncomment ONE, run
