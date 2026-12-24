@@ -43,7 +43,7 @@ Mark progress as you go:
 - [x] L9 `l09_aliasing`
 - [x] L10 `l10_move_out`
 - [x] L11 `l11_slices`
-- [ ] 🏁 Capstone: M1 · M2 · M3 · M4 · M5 · M6 · M7 · M8★
+- [x] 🏁 Capstone: M1 · M2 · M3 · M4 · M5 · M6 · M7 · M8★
 
 ## Capstone
 
